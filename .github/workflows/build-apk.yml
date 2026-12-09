@@ -21,10 +21,11 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Check Android SDK
+      - name: Configure Android SDK
         run: |
-          echo "$ANDROID_HOME"
-          sdkmanager --list_installed
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "sdk.dir=$ANDROID_HOME" > apps/mobile/local.properties
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
